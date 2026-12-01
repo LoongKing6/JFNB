@@ -4,8 +4,8 @@ Until the paper is accepted, we are providing a dataset of participants' data：
 https://drive.google.com/file/d/1K4uXp_DMbXEGev9JDHdo1e83E0Xjt7S2/view?usp=drive_link
 
 
-Details about the dataset can be found under “github-pages” in the lower-right corner.
-
+Details about the dataset can be found under “github-pages” in the lower-right corner：
+https://loongking6.github.io/JFNB/
 
 
 How to Run:
