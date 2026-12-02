@@ -113,7 +113,7 @@ def get_model(args):
             layers_len = 193
             num_head = 8
             window = 0.08
-            open_trans = False
+            open_trans = True
 
         model = JFNB(num_classes=args.num_class, input_size=args.input_shape, sampling_rate=args.target_rate,
                        num_T=args.T, out_graph=args.hidden, dropout_rate=args.dropout,
