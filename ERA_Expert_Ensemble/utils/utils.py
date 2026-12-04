@@ -102,7 +102,7 @@ def get_model(args):
         raise ImportError(
             'The selected comparison model requires optional dependencies from requirements.txt.')
     idx_local_graph = 0
-    if args.model == 'LGGNet' or args.model == 'JFNB' or args.model == 'TFDEEG':
+    if args.model == 'LGGNet' or args.model == 'JFNB' or args.model == 'ATDGNN' or args.model == 'TFDEEG':
         graph_file = 'num_chan_local_graph_{}.hdf'.format(args.graph_type)
         if not os.path.exists(graph_file):
             project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -124,6 +124,16 @@ def get_model(args):
             dropout_rate=args.dropout,
             pool=args.pool, pool_step_rate=args.pool_step_rate,
             idx_graph=idx_local_graph)
+        
+    elif args.model == 'ATDGNN':
+        model = ATDGNN(
+            num_classes=args.num_class, input_size=args.input_shape,
+            sampling_rate=args.target_rate,
+            num_T=args.T, out_graph=args.hidden,
+            dropout_rate=args.dropout,
+            pool=args.pool, pool_step_rate=args.pool_step_rate,
+            idx_graph=idx_local_graph)
+    
     elif args.model == 'EEGNet':
         model = EEGNet(
             n_classes=args.num_class, channels=args.channels, sampling_rate=args.target_rate,
