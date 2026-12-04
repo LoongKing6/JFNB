@@ -96,8 +96,8 @@ def set_config(argv=None):
     parser.add_argument('--load-path-final', default='./save/final_model.pth')
     parser.add_argument('--save-model', type=bool, default=True)
     # Model Parameters
-    parser.add_argument('--model', type=str, default='JFNB',
-                        choices=['JFNB', 'LGGNet', 'EEGNet', 'DeepConvNet', 'ShallowConvNet', 'EEG-TCNet',
+    parser.add_argument('--model', type=str, default='ATDGNN',
+                        choices=['JFNB', 'LGGNet','ATDGNN', 'EEGNet', 'DeepConvNet', 'ShallowConvNet', 'EEG-TCNet',
                                  'TSception', 'TCNet-Fusion', 'ATCNet', 'DGCNN', 'TCANet', 'SFSWTS', 'CCMTL',
                                  'CFBM', 'EmT', 'EEGDeformer', 'DBGCN', 'ACCNet', 'FG_HANet_Simple', 'TFDEEG',
                                  'MoCE'])
