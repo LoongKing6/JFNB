@@ -98,29 +98,23 @@ def pprint(x):
 
 
 def get_model(args):
-    if args.model != 'AT-DGNN' and not OPTIONAL_MODELS_AVAILABLE:
+    if args.model != 'JFNB' and not OPTIONAL_MODELS_AVAILABLE:
         raise ImportError(
             'The selected comparison model requires optional dependencies from requirements.txt.')
     idx_local_graph = 0
-    if args.model == 'LGGNet' or args.model == 'AT-DGNN' or args.model == 'TFDEEG':
+    if args.model == 'LGGNet' or args.model == 'JFNB' or args.model == 'TFDEEG':
         graph_file = 'num_chan_local_graph_{}.hdf'.format(args.graph_type)
         if not os.path.exists(graph_file):
             project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
             graph_file = os.path.join(project_root, graph_file)
         with h5py.File(graph_file, 'r') as graph_dataset:
             idx_local_graph = list(np.array(graph_dataset['data']))
-    if args.model == 'AT-DGNN':
-        model = ATDGNN(num_classes=args.num_class, input_size=args.input_shape, sampling_rate=args.target_rate,
+    if args.model == 'JFNB':
+        model = JFNB(num_classes=args.num_class, input_size=args.input_shape, sampling_rate=args.target_rate,
                        num_T=args.T, out_graph=args.hidden, dropout_rate=args.dropout,
                        pool=args.pool, pool_step_rate=args.pool_step_rate, idx_graph=idx_local_graph, temporal_kernel=args.temporal_kernel,
                        layers_transformer=2, num_head=8, layers_len = 721) #EEGMat的layers_len = 181,
 
-        '''BHTMNet'''
-        # model = ATDGNN(
-        #     num_chan=32, num_time=512, layers_transformer=1, hidden_graph=64, num_head=16,
-        #     alpha=0.25, temporal_kernel=args.temporal_kernel, num_kernel=args.T,
-        #     num_classes=args.num_class, depth=int(args.num_layers - 2), heads=args.AT,
-        #     mlp_dim=args.AT, dim_head=args.AT, dropout=args.dropout)
 
     elif args.model == 'LGGNet':
         model = LGGNet(
