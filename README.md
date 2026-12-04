@@ -12,9 +12,9 @@ The ERA_Expert_Ensemble folder contains the training scheme and related model co
 
 The ERA_results folder contains all results and the best-performing model obtained by training the JFNB model using the ERA_Expert_Ensemble method.
 
-The JFNB file contains training results for the JFNB model on binary, six-class, and seven-class classification tasks, along with comparisons to other models on the ‘RESB’, ‘DEAP’, ‘EEGMAT’, and ‘ISRUC’ datasets.
+The JFNB folder contains training schemes for the JFNB model in binary, six-class, and seven-class classification tasks, along with comparisons to other models on the ‘RESB’, ‘DEAP’, ‘EEGMAT’, and ‘ISRUC’ datasets.
 
-The JFNB_MIP file contains training results for the JFNB model on binary, six-class, and seven-class classification tasks, along with comparisons to other models on the MIP dataset.
+The JFNB_MIP folder contains training schemes for the JFNB model in binary, six-class, and seven-class classification tasks, along with comparisons to other models on the MIP dataset.
 
 Translated with DeepL.com (free version)
 
