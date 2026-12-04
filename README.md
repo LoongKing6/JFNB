@@ -8,7 +8,7 @@ Details about the dataset can be found under “github-pages” in the lower-rig
 https://loongking6.github.io/JFNB/
 
 ## Folder Description: 
-The ERA_Expert_Ensemble folder contains training data and related model code for the “two-dimensional projection of the five-class probabilities.” Since our design of this training method was primarily inspired by ATDGNN, we focus on comparing JFNB with ATDGNN.
+The ERA_Expert_Ensemble folder contains the training scheme and related model code for the “two-dimensional projection of the five-class probabilities.” Since our design of this training method was primarily inspired by ATDGNN, we mainly compare JFNB with ATDGNN.
 
 The ERA_results folder contains all results and the best-performing model obtained by training the JFNB model using the ERA_Expert_Ensemble method.
 
