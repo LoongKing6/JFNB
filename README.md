@@ -18,6 +18,14 @@ The JFNB_MIP folder contains training schemes for the JFNB model in binary, six-
 
 
 ## How to Run:
+
+#### ERA_Expert_Ensemble :
+1,Training Individual Experts:
+
+python main.py --mode individual --data-dir data_eeg_EMO_Axis --checkpoint-dir checkpoints --oof-dir oof --geometry-dir subject_geometry
+
+#### JFNB and JFNB_MIP:
+
 Select the task you want to run in `config`, then click “Run” in `main.py`.
 
 python main.py --dataset EMO --model 'JFNB'  --num-class 2  --data-path /home/RESB --label-type A --train_method n_fold  --graph-type 'fro'  --input-shape' "1,32,2000"
@@ -36,7 +44,6 @@ python main.py --dataset DEAP --model 'JFNB'  --num-class 2  --data-path /home/D
 
 python main.py --dataset DEAP --model 'JFNB'  --num-class 2  --data-path /home/DEAP --label-type A --train_method loso    --graph-type 'fro'  --input-shape' "1,32,800"
 
-
 python main.py --dataset EEGMAT --model 'JFNB'  --num-class 2  --data-path /home/EEGMAT --label-type A --train_method loso    --graph-type 'fro'  --input-shape' "1,20,800"
 
 python main.py --dataset ISRUC --model 'JFNB'  --num-class 2  --data-path /home/ISRUC --label-type A --train_method n_fold  --graph-type 'fro'  --input-shape' "1,6,3000"
@@ -46,3 +53,5 @@ python main.py --dataset ISRUC --model 'JFNB'  --num-class 2  --data-path /home/
 python main.py --dataset MIP --model 'JFNB'  --num-class 2  --data-path /home/multisensory --label-type A --train_method n_fold  --graph-type 'fro'
 
 python main.py --dataset MIP --model 'JFNB'  --num-class 2  --data-path /home/multisensory --label-type A --train_method loso    --graph-type 'fro'
+
+
