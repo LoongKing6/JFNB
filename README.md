@@ -7,6 +7,8 @@ https://drive.google.com/file/d/1K4uXp_DMbXEGev9JDHdo1e83E0Xjt7S2/view?usp=drive
 Details about the dataset can be found under “github-pages” in the lower-right corner：
 https://loongking6.github.io/JFNB/
 
+Note: The complete RESB dataset and the data_eeg_EMO_Axis dataset (created by concatenating all preprocessed RESB data) will be released once our paper has been accepted.
+
 ## Folder Description: 
 The ERA_Expert_Ensemble folder contains the training scheme and related model code for the “two-dimensional projection of the five-class probabilities.” Since our design of this training method was primarily inspired by ATDGNN, we mainly compare JFNB with ATDGNN.
 
