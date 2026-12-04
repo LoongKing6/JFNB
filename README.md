@@ -10,7 +10,7 @@ https://loongking6.github.io/JFNB/
 ## Folder Description: 
 The ERA_Expert_Ensemble folder contains the training scheme and related model code for the “two-dimensional projection of the five-class probabilities.” Since our design of this training method was primarily inspired by ATDGNN, we mainly compare JFNB with ATDGNN.
 
-The ERA_results folder contains all results and the best-performing model obtained by training the JFNB model using the ERA_Expert_Ensemble method.
+The ERA_results file contains all results and the optimal model obtained using our JFNB model under the ERA_Expert_Ensemble training method.
 
 The JFNB folder contains training schemes for the JFNB model in binary, six-class, and seven-class classification tasks, along with comparisons to other models on the ‘RESB’, ‘DEAP’, ‘EEGMAT’, and ‘ISRUC’ datasets.
 
