@@ -26,7 +26,7 @@ _, os.environ['CUDA_VISIBLE_DEVICES'] = set_config([])
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 
 # STFT after Attention(preprocessing jian fa)
-class ATDGNN(nn.Module):
+class JFNB(nn.Module):
 #temporal_learner 方法定义了一个时间卷积块，用于提取时间特征。包含一个二维卷积层和一个功率层，用于对卷积后的特征进行幂变换。
     def temporal_learner(
             self, in_chan, out_chan, kernel, pool, pool_step_rate):
@@ -37,10 +37,10 @@ class ATDGNN(nn.Module):
             nn.MaxPool2d(kernel_size=(1, pool), stride=(1, int(pool_step_rate * pool)))
 
         )
-#__init__ 方法初始化了 ATDGNN 模型的各种参数和层
+
     def __init__(self, num_classes, input_size, sampling_rate, num_T,
                  out_graph, dropout_rate, pool, pool_step_rate, idx_graph, temporal_kernel, layers_transformer, num_head, layers_len):
-        super(ATDGNN, self).__init__()
+        super(JFNB, self).__init__()
 
         self.num_T = num_T
         self.out_graph = out_graph
@@ -877,75 +877,3 @@ class Aggregator():
     def aggr_fun(self, x, dim):
         # return torch.max(x, dim=dim).values
         return torch.mean(x, dim=dim)
-
-if __name__ == '__main__':
-    # 模拟数据：
-    # 原始数据 shape 为 (20, 14, 1, 32, 800)
-    # 20=batch_size，14=脑区数，1=频段数，32=通道数，800=时间点数
-    data = torch.randn(20, 14, 1, 32, 800)
-    label = torch.randint(0, 2, (20, 14))  # 示例标签
-    print("原始数据 shape:", data.shape)
-    print("标签 shape:", label.shape)
-
-    # 选择处理第1个脑区的数据，得到 x 的 shape: (20, 1, 32, 800)
-    x = data[:, 0, :, :, :]
-    print("选择第1个脑区后 x 的 shape:", x.shape)
-
-    # 定义模型的输入尺寸：(frequency, channels, data_points)
-    input_size = (x.shape[1], x.shape[2], x.shape[3])
-    print("模型输入尺寸:", input_size)
-
-    # 定义其他模型参数
-    num_classes = 2  # 设置分类类别数为2（二分类任务）
-    sampling_rate = 200  # 采样率200
-    num_T = 64  # 时间特征维度
-    out_graph = 32  # 动态图卷积输出维度
-    dropout_rate = 0.5
-    pool = 16  # Temporal learner 中的池化参数
-    pool_step_rate = 0.25
-    temporal_kernel = 20
-    num_head = 8
-
-    idx_graph = [2, 2, 2, 2, 1, 2, 2, 3, 4, 5, 2, 3, 1, 1]
-    print("重新设计后的 idx_graph:", idx_graph)
-
-    # 将模型与数据移动到 DEVICE 上（例如 'cuda' 或 'cpu'）
-    model = ATDGNN(num_classes=num_classes, input_size=input_size, sampling_rate=sampling_rate,
-                   num_T=num_T, out_graph=out_graph, dropout_rate=dropout_rate,
-                   pool=pool, pool_step_rate=pool_step_rate, idx_graph=idx_graph, temporal_kernel=temporal_kernel,
-                   layers_transformer=2, num_head = num_head, layers_len = 286)
-    model.to(DEVICE)
-    x = x.to(DEVICE)
-    total_params = sum(p.numel() for p in model.parameters())
-    print(f"总参数量：{total_params}")#总参数量：5160980
-                                    #总参数量：2694142
-                                    #总参数量：5147188
-
-    # 为便于调试，定义一个 hook 用于打印各模块的输入和输出 shape
-    def print_hook(module, input, output):
-        in_shapes = [inp.shape for inp in input if isinstance(inp, torch.Tensor)]
-        if isinstance(output, (list, tuple)):
-            out_shapes = [out.shape for out in output if isinstance(out, torch.Tensor)]
-        elif isinstance(output, torch.Tensor):
-            out_shapes = output.shape
-        else:
-            out_shapes = None
-        print(f"{module.__class__.__name__} | input shape: {in_shapes} --> output shape: {out_shapes}")
-
-    # 注册 hook 到部分关键模块
-    hooks = []
-    modules_to_hook = [
-        model.Tception,
-        model.feature_integrator,
-        model.fc
-    ]
-    for mod in modules_to_hook:
-        hooks.append(mod.register_forward_hook(print_hook))
-
-    # 运行前向传播，并在 ATDGNN 内部打印关键节点输出
-    output = model(x)
-    print("最终输出 shape:", output.shape)
-
-    # 取消 hook
-    for hook in hooks:
-        hook.remove()
