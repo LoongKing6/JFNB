@@ -7,8 +7,7 @@ https://drive.google.com/file/d/1K4uXp_DMbXEGev9JDHdo1e83E0Xjt7S2/view?usp=drive
 Details about the dataset can be found under “github-pages” in the lower-right corner：
 https://loongking6.github.io/JFNB/
 
-# JFNB
-##Folder Description: 
+## Folder Description: 
 The ERA_Expert_Ensemble folder contains training data and related model code for the “two-dimensional projection of the five-class probabilities.” Since our JFNB model is primarily inspired by ATDGNN, we focus our comparisons on ATDGNN.
 
 The ERA_results folder contains all results and the best-performing model obtained by training the JFNB model using the ERA_Expert_Ensemble method.
@@ -19,7 +18,7 @@ The JFNB_MIP file contains training results for the JFNB model on binary, six-cl
 
 Translated with DeepL.com (free version)
 
-##How to Run:
+## How to Run:
 Select the task you want to run in `config`, then click “Run” in `main.py`.
 
 python main.py --dataset EMO --model 'JFNB'  --num-class 2  --data-path /home/RESB --label-type A --train_method n_fold  --graph-type 'fro'  --input-shape' "1,32,2000"
