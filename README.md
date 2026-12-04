@@ -16,7 +16,6 @@ The JFNB folder contains training schemes for the JFNB model in binary, six-clas
 
 The JFNB_MIP folder contains training schemes for the JFNB model in binary, six-class, and seven-class classification tasks, along with comparisons to other models on the MIP dataset.
 
-Translated with DeepL.com (free version)
 
 ## How to Run:
 Select the task you want to run in `config`, then click “Run” in `main.py`.
