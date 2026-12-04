@@ -21,18 +21,23 @@ The JFNB_MIP folder contains training schemes for the JFNB model in binary, six-
 
 ### ERA_Expert_Ensemble :
 1,Training Individual Experts:
+
 python main.py --model 'JFNB'  --mode individual --data-dir data_eeg_EMO_Axis --checkpoint-dir checkpoints --oof-dir oof --geometry-dir subject_geometry
 
 2，Regenerate all subject geometries and shared templates:
+
 python main.py --model 'JFNB' --mode geometry --oof-dir oof --geometry-dir subject_geometry
 
 3，Four Global Ablations in a Single Training Session:
+
 python main.py --model 'JFNB' --mode global --data-dir data_eeg_EMO_Axis --checkpoint-dir checkpoints --oof-dir oof --geometry-dir subject_geometry --run-global-ablations
 
 4，Evaluation of the Four Ablations:
+
 python -m train.evaluate_global_ablations --model-dir checkpoints --data-dir data_eeg_EMO_Axis
 
 5，Known RESB subject reasoning:
+
 python inference.py --model-dir checkpoints --global-checkpoint Global_final.pth --dataset RESB --data-dir data_eeg_EMO_Axis
 
 ### JFNB and JFNB_MIP:
